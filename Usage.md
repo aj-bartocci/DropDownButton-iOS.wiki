@@ -8,7 +8,6 @@ In order to use the buttons in the project you'll need to add the appropriate fi
     let dropButton = DropDownButtonSwift(frame: CGRectMake(x, y, width, height))
 
 **Button Type**
-I made the buttons very customizable to fit my needs, and so that each drop down doesn't look exactly the same. The drop down buttons can select a single item or they can be a checklist that selects multiple items. In order to populate a drop down button with items you need to use an NSArray.
 
     // Objective-C
     // Creates a drop down button for selecting one item at a time
@@ -21,6 +20,8 @@ I made the buttons very customizable to fit my needs, and so that each drop down
     dropButton.setDataSource(<YOUR_ARRAY>, isCheckList: false)
     // Creates a drop down button checklist for selection multiple items
     dropButton.setDataSource(<YOUR_ARRAY>, isCheckList: true)
+
+I made the buttons very customizable to fit my needs, and so that each drop down doesn't look exactly the same. The drop down buttons can select a single item or they can be a checklist that selects multiple items. In order to populate a drop down button with items you need to use an NSArray.
 
 
 
