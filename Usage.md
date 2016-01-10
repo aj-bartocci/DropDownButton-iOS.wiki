@@ -1,37 +1,51 @@
 
 **Drop Down Button Properties**
 
-_amountOfDrops_ (CGFloat)
+***amountOfDrops*** (CGFloat)
+
 Tells the button how far to drop down. A drop is the height of the unopened button.
 
-_dataArray_ (NSArray Read-Only)
+***dataArray*** (NSArray Read-Only)
+
 An array supplied to the button to populate with items. Set by calling the -setDataArray method.
 
-_delegate_ (NSObject)
+***delegate*** (NSObject)
+
 The object that acts as the delegate of the drop down button.
 
-_isChecklist_ (BOOL)
+***isChecklist*** (BOOL)
+
 Tells the button whether it should allow multiple sections using a checklist.
 
-_isOpen_ (BOOL Read-Only) 
-Tells whether the button is currently open (dropped down) or closed
+***isOpen*** (BOOL Read-Only) 
+
+Tells whether the button is currently open (dropped down) or closed  
+
+
 
 **Drop Down Button Methods**
 
--closeWhenTapOff
+**-closeWhenTapOff**
+
 Closes the button if it is open
 
--setBorderColor:(UIColor *)color
+**-setBorderColor:(UIColor *)color**
+
 Sets the border color of the button
 
--setArrowColor:(UIColor *)color;
+**-setArrowColor:(UIColor *)color**
+
 Sets the arrow color within the button
 
--setBorderAndArrowColor:(UIColor *)color ofWidth:(float)width
+**-setBorderAndArrowColor:(UIColor *)color ofWidth:(float)width**
+
 Sets the border and arrow color of the button if they are the same
 
--setDataSource:(NSArray *)tableArray isCheckList:(BOOL)isCheckList
+**-setDataSource:(NSArray *)tableArray isCheckList:(BOOL)isCheckList**
+
 Sets the array to be used to populate the button and whether it should allow multiple selections
+
+**Example Usage**
 
 In order to use the buttons in the project you'll need to add the appropriate files. For Objective-C add the DropDownButton.h and DropDownButton.m files and import DropDownButton.h into your file. For Swift add the DropDownButtonSwift.swift file. The drop down buttons subclass the UIButton class. Don't forget to add the delegate to your class in order to get drop down button delegate calls.
 
