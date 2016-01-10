@@ -1,51 +1,5 @@
 
-**Drop Down Button Properties**
-
-***amountOfDrops*** (CGFloat)
-
-Tells the button how far to drop down. A drop is the height of the unopened button.
-
-***dataArray*** (NSArray Read-Only)
-
-An array supplied to the button to populate with items. Set by calling the -setDataArray method.
-
-***delegate*** (NSObject)
-
-The object that acts as the delegate of the drop down button.
-
-***isChecklist*** (BOOL)
-
-Tells the button whether it should allow multiple sections using a checklist.
-
-***isOpen*** (BOOL Read-Only) 
-
-Tells whether the button is currently open (dropped down) or closed  
-
-
-
-**Drop Down Button Methods**
-
-**-closeWhenTapOff**
-
-Closes the button if it is open
-
-**-setBorderColor:(UIColor *)color**
-
-Sets the border color of the button
-
-**-setArrowColor:(UIColor *)color**
-
-Sets the arrow color within the button
-
-**-setBorderAndArrowColor:(UIColor *)color ofWidth:(float)width**
-
-Sets the border and arrow color of the button if they are the same
-
-**-setDataSource:(NSArray *)tableArray isCheckList:(BOOL)isCheckList**
-
-Sets the array to be used to populate the button and whether it should allow multiple selections
-
-**Example Usage**
+### Example Usage
 
 In order to use the buttons in the project you'll need to add the appropriate files. For Objective-C add the DropDownButton.h and DropDownButton.m files and import DropDownButton.h into your file. For Swift add the DropDownButtonSwift.swift file. The drop down buttons subclass the UIButton class. Don't forget to add the delegate to your class in order to get drop down button delegate calls.
 
@@ -159,7 +113,7 @@ In order for everything to work correctly the delegate requires you to implement
         // Tells you when the button has completed animating
     }
 
-These optional delegate methods allow you to see which item was selected by your button. When you set populate the button with an array the button retains this array for you to check later. The dataArray property of the drop down button allows you easily to check which item was selected by using the index that is returned from selectedButttonAtIndex and deselectedButtonAtIndex methods. The dropDownButtonDidAnimate method tells you when the button has finished animating to open or closed.
+These optional delegate methods allow you to see which item was selected by your button. When you populate the button with an array the button retains this array for you to check later. The dataArray property of the drop down button allows you easily to check which item was selected by using the index that is returned from selectedButttonAtIndex and deselectedButtonAtIndex methods. The dropDownButtonDidAnimate method tells you when the button has finished animating whether opening or closing.
 
 
     
