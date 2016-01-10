@@ -49,14 +49,14 @@ Sets the NSArray to be used to populate the button and the boolean to tell wheth
 
 ## Drop Down Button Delegate Methods
 
-**Required**  
+### Required 
 
 **-(BOOL)gestureRecognizer:(UIGestureRecognizer *)gestureRecognizer shouldReceiveTouch:(UITouch *)touch**  
 **func gestureRecognizer(gestureRecognizer: UIGestureRecognizer, shouldReceiveTouch touch: UITouch) -> Bool**
 
 Used to prevent any other gesture recognizers from interrupting the drop down functionality. Must return false for any taps touches going to the drop down button.
 
-**Optional**
+## Optional
 
 **-(void)dropDownButtonDidAnimate:(DropDownButton *)dropDownButton**  
 **func dropDownButtonSwiftDidAnimate(dropDownButton: DropDownButtonSwift)**
