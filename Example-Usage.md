@@ -33,10 +33,9 @@ The drop down buttons can select a single item or they can be a checklist that s
     [dropButton setTitle:@"YOUR_TITLE" forState:UIControlStateNormal];
     [dropButton setTitleColor:[UIColor orangeColor] forState:UIControlStateNormal];
     [dropButton setBackgroundColor:[UIColor whiteColor]];
-    [dropButton setBorderColor:[UIColor orangeColor]];
-    [dropButton setBorderWidth:2.0];
-    [dropButton setArrowColor:[UIColor orangeColor]];
-    [dropButton setArrowWidth:2.0];
+    [dropButton setBorderColor:[UIColor orangeColor] ofWidth:2.0];
+    [dropButton setArrowColor:[UIColor orangeColor] ofWidth:2.0];
+    // Or set both if color and width are going to be the same
     [dropButton setBorderAndArrowColor:[UIColor orangeColor] ofWidth:2.0];
     dropButton.amountOfDrops = 4;
  
@@ -44,10 +43,9 @@ The drop down buttons can select a single item or they can be a checklist that s
     dropButton.setTitle("YOUR_TITLE", forState: UIControlState.Normal)
     dropButton.setTitleColor(UIColor.orangeColor(), forState: UIControlState.Normal)
     dropButton.backgroundColor = UIColor.whiteColor()
-    dropButton.borderColor(UIColor.orangeColor())
-    dropButton.borderWidth(2.0)
-    dropButton.arrowColor(UIColor.orangeColor())
-    dropButton.arrowWidth(2.0)
+    dropButton.borderColor(UIColor.orangeColor(), ofWidth: 2.0)
+    dropButton.arrowColor(UIColor.orangeColor(), ofWidth: 2.0)
+    // Or set both if color and width are going to be the same
     dropButton.borderAndArrowColor(UIColor.orangeColor(), ofWidth: 2.0)
     dropButton.amountOfDrops = 4
 
