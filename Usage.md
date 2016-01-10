@@ -78,7 +78,41 @@ Calling closeWhenTapOff allows you to manually close the button if it is open. I
         return true
     }
     
+**Delegate Calls**
 
+    // Objective-C
+    - (void)dropDownButton:(DropDownButton *)button selectedButtonAtIndex: (NSInteger)index {
+    	// Returns the index of the selected item which can be checked against the array that you set
+        NSString *itemString = button.dataArray[index];
+    }
+
+    - (void)dropDownButton:(DropDownButton *)button deselectedButtonAtIndex: (NSInteger)index {
+    	// Returns the index of the deselected item which can be checked against the array that you set
+        NSString *itemString = button.dataArray[index];
+    }
+
+    - (void)dropDownButtonDidAnimate:(DropDownButton *)dropDownButton {
+        // Tells you when the button has completed animating
+    }
+
+    // Swift
+    func dropDownButtonSwift(dropDownButton: DropDownButtonSwift, selectedButtonAtIndex index: NSInteger) {
+    	// Returns the index of the selected item which can be checked against the array that you set
+        let itemString = dropDownButton.dataArray[index]
+    }
+
+    func dropDownButtonSwift(dropDownButton: DropDownButtonSwift, deselectedButtonAtIndex index: NSInteger) {
+    	// Returns the index of the deselected item which can be checked against the array that you set
+        let itemString = dropDownButton.dataArray[index]
+    }
+
+    func dropDownButtonSwiftDidAnimate(dropDownButton: DropDownButtonSwift) {
+        // Tells you when the button has completed animating
+    }
+
+
+
+    
 
 
 
