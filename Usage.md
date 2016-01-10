@@ -23,16 +23,27 @@ In order to use the buttons in the project you'll need to add the appropriate fi
     // Creates a drop down button checklist for selection multiple items
     dropButton.setDataSource(YOUR_ARRAY, isCheckList: true)
 
-I made the buttons very customizable to fit my needs, and so that each drop down doesn't look exactly the same. The drop down buttons can select a single item or they can be a checklist that selects multiple items. In order to populate a drop down button with items you need to use an NSArray. The isCheckList parameter tells the button whether it should be a checklist allowing multiple selections or just a drop down allowing a single selection.
+The drop down buttons can select a single item or they can be a checklist that selects multiple items. In order to populate a drop down button with items you need to supply an NSArray. The isCheckList parameter is a boolean that tells the button whether it should be a checklist or not.
 
 **Customization**
 
+    // Objective-C
+    [dropButton setTitle:@"Drop Button" forState:UIControlStateNormal];
+    [dropButton setTitleColor:[UIColor orangeColor] forState:UIControlStateNormal];
+    [dropButton setBackgroundColor:[UIColor whiteColor]];
+    [dropButton setBorderColor:[UIColor orangeColor]];
+    [dropButton setBorderWidth:2.0];
+    [dropButton setArrowColor:[UIColor orangeColor]];
+    [dropButton setArrowWidth:2.0];
+    [dropButton setBorderAndArrowColor:[UIColor orangeColor] ofWidth:2.0];
+ 
     // Swift
     dropButton.setTitle("YOUR_TITLE", forState: UIControlState.Normal)
     dropButton.setTitleColor(UIColor.orangeColor(), forState: UIControlState.Normal)
+    dropButton.backgroundColor = UIColor.whiteColor()
     dropButton.borderColor(UIColor.orangeColor())
     dropButton.borderWidth(2.0)
-    dropButton.arrowColor(mainColor)
+    dropButton.arrowColor(UIColor.orangeColor())
     dropButton.arrowWidth(2.0)
     dropButton.borderAndArrowColor(UIColor.orangeColor(), ofWidth: 2.0)
 
