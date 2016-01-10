@@ -1,5 +1,5 @@
 
-In order to use the buttons in the project you'll need to add the appropriate files. For Objective-C add the DropDownButton.h and DropDownButton.m files and import DropDownButton.h into your file. For Swift add the DropDownButtonSwift.swift file. The drop down buttons subclass the UIButton class. Don't forget to add the delegate to your class in order to get drop down button delegate calls.
+In order to use the buttons in the project you'll need to add the appropriate files. For Objective-C add the DropDownButton.h and DropDownButton.m files to your project and import DropDownButton.h into your implementation file. For Swift add the DropDownButtonSwift.swift file to your project. The drop down buttons subclass the UIButton class. Don't forget to add the delegate to your class in order to get drop down button delegate calls.
 
 **Initialization**
 
