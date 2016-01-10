@@ -79,6 +79,8 @@ Calling closeWhenTapOff allows you to manually close the button if it is open. I
         }
         return true
     }
+
+In order for everything to work correctly the delegate requires you to implement the gesture recognizer shouldReceiveTouch method. This allows you to ignore taps to your button from any other tap gestures, so that the button will work correctly.
     
 **Optional Delegate Methods**
 
@@ -108,9 +110,28 @@ Calling closeWhenTapOff allows you to manually close the button if it is open. I
         // Tells you when the button has completed animating
     }
 
+These optional delegate methods allow you to see which item was selected by your button. When you set populate the button with an array the button retains this array for you to check later. The dataArray property of the drop down button allows you easily to check which item was selected by using the index that is returned from selectedButttonAtIndex and deselectedButtonAtIndex methods. The dropDownButtonDidAnimate method tells you when the button has finished animating to open or closed.
 
+**Drop Down Button Properties**
 
-    
+amountOfDrops (CGFloat)
+This tells the button how far to drop down
+
+dataArray (NSArray Read-Only)
+This is the array you supplied the button with to populate with items. This property is read-only. You can set the data array by calling the setDataArray method.
+
+delegate 
+Allows you to receive delegate calls from the button. Like which index was selected.
+
+isChecklist (BOOL)
+This tells the button whether it should be a checklist allowing for multiple sections
+
+isOpen (BOOL Read-Only) 
+This tells you whether the button is currently open (dropped down) or closed
+
+**Drop Down Button Methods**
+
+  
 
 
 
