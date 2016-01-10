@@ -5,6 +5,7 @@ In order to use the buttons in the project you'll need to add the appropriate fi
     // Objective-C
     DropDownButton *dropButton = [[DropDownButton alloc]initWithFrame:CGRectMake(x, y, width, height)];
     dropButton.delegate = self;
+
     // Swift
     let dropButton = DropDownButtonSwift(frame: CGRectMake(x, y, width, height))
     dropButton.delegate = self
@@ -28,7 +29,7 @@ The drop down buttons can select a single item or they can be a checklist that s
 **Customization**
 
     // Objective-C
-    [dropButton setTitle:@"Drop Button" forState:UIControlStateNormal];
+    [dropButton setTitle:@"YOUR_TITLE" forState:UIControlStateNormal];
     [dropButton setTitleColor:[UIColor orangeColor] forState:UIControlStateNormal];
     [dropButton setBackgroundColor:[UIColor whiteColor]];
     [dropButton setBorderColor:[UIColor orangeColor]];
@@ -36,6 +37,7 @@ The drop down buttons can select a single item or they can be a checklist that s
     [dropButton setArrowColor:[UIColor orangeColor]];
     [dropButton setArrowWidth:2.0];
     [dropButton setBorderAndArrowColor:[UIColor orangeColor] ofWidth:2.0];
+    dropButton.amountOfDrops = 4;
  
     // Swift
     dropButton.setTitle("YOUR_TITLE", forState: UIControlState.Normal)
@@ -46,6 +48,36 @@ The drop down buttons can select a single item or they can be a checklist that s
     dropButton.arrowColor(UIColor.orangeColor())
     dropButton.arrowWidth(2.0)
     dropButton.borderAndArrowColor(UIColor.orangeColor(), ofWidth: 2.0)
+    dropButton.amountOfDrops = 4
+
+Because the drop down button is a subclass of the UIButton class you can see that customizing the title and background color is the same. If the drop down button's border color or line width will be different than the arrow you can set the values separately. If your drop down button will have the same color border and arrow of the same line width you can set them both at once using the borderAndArrowColor method. The amountOfDrops property allows you to set how far the button will drop. A drop is the height of the button's frame before it is opened. This means that the smallest amount of drops possible is 2, otherwise there would be no drop down. 
+
+**Manually Closing The Button**
+
+    // Objective-C
+    [dropButton closeWhenTapOff];
+
+    // Swift
+    dropButton.closeWhenTapOff()
+
+Calling closeWhenTapOff allows you to manually close the button if it is open. I have found that I like to close the drop down buttons if the user taps somewhere else on the screen.  In order to do so you need to add a gesture recognizer that can tell when the user has tapped away from the button. This creates a problem because the gesture recognizer overrides the taps that would be going to the button in order to select from the drop down. In order to avoid this you need to intercept the taps that the gesture recognizer is getting and return false if your button is being tapped. It sounds more complicated than it really is. All you need to do is implement the UIGestureRecognizer delegate in your class.
+
+    // Objective-C
+    - (BOOL)gestureRecognizer:(UIGestureRecognizer *)gestureRecognizer shouldReceiveTouch:(UITouch *)touch {
+        if ([touch.view isDescendantOfView:dropButton]) {
+            return false;
+        }
+        return true;
+    }
+
+    // Swift
+    func gestureRecognizer(gestureRecognizer: UIGestureRecognizer, shouldReceiveTouch touch: UITouch) -> Bool {
+        if touch.view!.isDescendantOfView(dropButton) {
+            return false
+        }
+        return true
+    }
+    
 
 
 
