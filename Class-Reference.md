@@ -44,3 +44,6 @@ Sets the NSArray to be used to populate the button and the boolean to tell wheth
 
 ### Delegate Methods
 
+-gestureRecognizer:(UIGestureRecognizer *)gestureRecognizer shouldReceiveTouch:(UITouch *)touch
+
+Used to prevent any other gesture recognizers from interrupting the drop down functionality
