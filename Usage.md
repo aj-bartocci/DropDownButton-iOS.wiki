@@ -62,6 +62,8 @@ Because the drop down button is a subclass of the UIButton class you can see tha
 
 Calling closeWhenTapOff allows you to manually close the button if it is open. I have found that I like to close the drop down buttons if the user taps somewhere else on the screen.  In order to do so you need to add a gesture recognizer that can tell when the user has tapped away from the button. This creates a problem because the gesture recognizer overrides the taps that would be going to the button in order to select from the drop down. In order to avoid this you need to intercept the taps that the gesture recognizer is getting and return false if your button is being tapped. It sounds more complicated than it really is. All you need to do is implement the UIGestureRecognizer delegate in your class.
 
+**Required Delegate Methods**
+
     // Objective-C
     - (BOOL)gestureRecognizer:(UIGestureRecognizer *)gestureRecognizer shouldReceiveTouch:(UITouch *)touch {
         if ([touch.view isDescendantOfView:dropButton]) {
@@ -78,7 +80,7 @@ Calling closeWhenTapOff allows you to manually close the button if it is open. I
         return true
     }
     
-**Delegate Calls**
+**Optional Delegate Methods**
 
     // Objective-C
     - (void)dropDownButton:(DropDownButton *)button selectedButtonAtIndex: (NSInteger)index {
