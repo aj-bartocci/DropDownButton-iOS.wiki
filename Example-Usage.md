@@ -38,6 +38,7 @@ The drop down buttons can select a single item or they can be a checklist that s
     // Or set both if color and width are going to be the same
     [dropButton setBorderAndArrowColor:[UIColor orangeColor] ofWidth:2.0];
     dropButton.amountOfDrops = 4;
+    dropButton.animationDuration = 0.25;
  
     // Swift
     dropButton.setTitle("YOUR_TITLE", forState: UIControlState.Normal)
@@ -48,8 +49,9 @@ The drop down buttons can select a single item or they can be a checklist that s
     // Or set both if color and width are going to be the same
     dropButton.borderAndArrowColor(UIColor.orangeColor(), ofWidth: 2.0)
     dropButton.amountOfDrops = 4
+    dropButton.animationDuration = 0.25
 
-Because the drop down button is a subclass of the UIButton class you can see that customizing the title and background color is the same. If the drop down button's border color or line width will be different than the arrow you can set the values separately. If your drop down button will have the same color border and arrow of the same line width you can set them both at once using the borderAndArrowColor method. The amountOfDrops property allows you to set how far the button will drop. A drop is the height of the button's frame before it is opened. This means that the smallest amount of drops possible is 2, otherwise there would be no drop down. 
+Because the drop down button is a subclass of the UIButton class you can see that customizing the title and background color is the same. If the drop down button's border color or line width will be different than the arrow you can set the values separately. If your drop down button will have the same color border and arrow of the same line width you can set them both at once using the borderAndArrowColor method. The amountOfDrops property allows you to set how far the button will drop. A drop is the height of the button's frame before it is opened. This means that the smallest amount of drops possible is 2, otherwise there would be no drop down. The animationDuration property is how long the button will take to animate to open or closed.
 
 **Manually Closing The Button**
 
