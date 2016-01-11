@@ -4,6 +4,10 @@
 
 Tells the button how far to drop down. A drop is the height of the unopened button.
 
+***animationDuration*** (Float)
+
+Tells the button how many seconds it will take to open or close
+
 ***dataArray*** (NSArray Read-Only)
 
 An array supplied to the button to populate with items. Set by calling the -setDataArray method.
